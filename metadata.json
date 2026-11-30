@@ -1,0 +1,6 @@
+{
+  "name": "Gen Chapín Sin Filtro",
+  "description": "Tu centro de creación de contenido con IA para Chapín Sin Filtro.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

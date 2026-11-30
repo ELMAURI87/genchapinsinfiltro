@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 197 76% 52%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 215 27.9% 15%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 27.9% 15%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 24 95% 53%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 15%;
+    --input: 215 27.9% 15%;
+    --ring: 24 95% 53%;
+    --radius: 0.75rem;
+
+    --sidebar-background: 224 71.4% 4.1%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-border: 215 27.9% 15%;
+    --sidebar-accent: 215 27.9% 10%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-ring: 197 76% 52%;
+  }
+
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 197 76% 52%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 215 27.9% 15%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 27.9% 15%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 24 95% 53%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 15%;
+    --input: 215 27.9% 15%;
+    --ring: 24 95% 53%;
+
+    --sidebar-background: 224 71.4% 4.1%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-border: 215 27.9% 15%;
+    --sidebar-accent: 215 27.9% 10%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-ring: 197 76% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+
+.selection-auto {
+  user-select: auto !important;
+}
