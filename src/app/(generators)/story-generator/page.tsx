@@ -52,6 +52,7 @@ import {
   type GenerateShortStoryOutput,
 } from "@/ai/flows/generate-short-story";
 import { OutputCard } from "@/components/output-card";
+import { VideoStudioBox } from "@/components/video-studio-box";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -291,11 +292,18 @@ El campo "imagePrompt" debe ser un prompt corto y descriptivo en inglés para ge
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ type: "spring", damping: 20 }}
+          className="max-w-4xl mx-auto space-y-6"
         >
           <OutputCard
             title={result.title}
             text={result.story}
             imageUrl={result.image}
+          />
+          <VideoStudioBox
+            title={result.title}
+            text={`${result.title}. ${result.story}`}
+            sourceType="story"
+            defaultAspectRatio="9:16"
           />
         </motion.div>
       )}

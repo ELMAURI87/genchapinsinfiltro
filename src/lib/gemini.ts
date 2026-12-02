@@ -1,4 +1,4 @@
-// Client-side wrapper for the /api/gemini server route.
+// Client-side wrapper for the /api/gemini server route (Groq for text, Cloudflare Workers AI for images).
 
 async function parseErrorResponse(response: Response, fallback: string) {
   try {
@@ -9,7 +9,7 @@ async function parseErrorResponse(response: Response, fallback: string) {
   }
 }
 
-export async function generateText(prompt: string, model: string = 'gemini-4-hydrogen') {
+export async function generateText(prompt: string, model: string = 'llama-3.3-70b-versatile') {
   const response = await fetch('/api/gemini', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -26,7 +26,7 @@ export async function generateText(prompt: string, model: string = 'gemini-4-hyd
 
 export async function generateOptionalImage(
   prompt: string,
-  model: string = 'gemini-3.1-flash-lite-image'
+  model: string = '@cf/black-forest-labs/flux-1-schnell'
 ): Promise<{ imageUrl?: string; warning?: string }> {
   try {
     const response = await fetch('/api/gemini', {
@@ -51,7 +51,7 @@ export async function generateOptionalImage(
   }
 }
 
-export async function generateImage(prompt: string, model: string = 'gemini-3.1-flash-lite-image') {
+export async function generateImage(prompt: string, model: string = '@cf/black-forest-labs/flux-1-schnell') {
   const response = await fetch('/api/gemini', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -69,7 +69,7 @@ export async function generateImage(prompt: string, model: string = 'gemini-3.1-
 export async function generateImageMultimodal(
   prompt: string,
   imageUris: string[],
-  model: string = 'gemini-3.1-flash-lite-image'
+  model: string = '@cf/runwayml/stable-diffusion-v1-5-img2img'
 ) {
   const response = await fetch('/api/gemini', {
     method: 'POST',

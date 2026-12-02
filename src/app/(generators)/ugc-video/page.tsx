@@ -64,6 +64,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { generateText, generateOptionalImage } from '@/lib/gemini';
 import { ShareButtons } from '@/components/share-buttons';
+import { VideoStudioBox } from '@/components/video-studio-box';
 import { Icon3D, getIcon3DVariantByIndex, type Icon3DVariant } from '@/components/icon-3d';
 import { cn } from '@/lib/utils';
 
@@ -1303,6 +1304,18 @@ Genera un paquete completo y profesional para crear un video UGC auténtico, per
               />
             </div>
           </Card>
+
+          <VideoStudioBox
+            title={result.concept.summary}
+            text={`${result.scenes.map((s) => s.spoken_line).join(' ')} ${result.cta}`.trim()}
+            sourceType="ugc"
+            defaultAspectRatio="9:16"
+            resetKey={`${result.concept.summary}|${result.coverImagePrompt || ''}`}
+            scenesHint={result.scenes.map((s) => ({
+              narration: s.spoken_line,
+              visualContext: s.visual_direction,
+            }))}
+          />
         </motion.div>
       )}
     </motion.div>

@@ -21,6 +21,7 @@ import {
   type GenerateFacebookPostWithImageOutput,
 } from '@/ai/flows/generate-facebook-post-with-image';
 import {OutputCard} from '@/components/output-card';
+import {VideoStudioBox} from '@/components/video-studio-box';
 import {Skeleton} from '@/components/ui/skeleton';
 import {cn} from '@/lib/utils';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -324,6 +325,12 @@ Responde en formato JSON con los campos: "title", "postText", "imagePrompt".`;
             title={result.title}
             text={result.postText}
             imageUrl={result.imageUrl}
+          />
+          <VideoStudioBox
+            title={result.title}
+            text={`${result.title}. ${result.postText}`}
+            sourceType="facebook"
+            defaultAspectRatio="9:16"
           />
         </motion.div>
       )}
